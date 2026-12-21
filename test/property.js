@@ -533,6 +533,30 @@ describe('subnetMatch(address, rangeList, defaultName)', () => {
   })
 })
 
+describe('static methods', () => {
+  // they use `this` (`this.parser`, `new this(...)`), as in 1.9.1, so a
+  // subclass with its own parser gets its own results; IPv6.parse() checks
+  // for `parts` being null, which 1.9.1's own parser never gives
+  it('use this, as 1.9.1 does', () => {
+    same((m) => m.IPv6.parse.call({ parser: () => ({ parts: null }) }, '::1'))
+    same((m) => m.IPv6.parse.call({ parser: () => ({ parts: [1, 2], zoneId: 'z' }) }, '::1'))
+    same((m) => {
+      class Sub extends m.IPv6 {}
+      Sub.parser = () => ({ parts: [0, 0, 0, 0, 0, 0, 0, 7], zoneId: undefined })
+      const parsed = m.IPv6.parse.call(Sub, 'anything')
+      return [parsed instanceof Sub, parsed.toString(), m.IPv6.isValid.call(Sub, 'anything')]
+    })
+    same((m) => {
+      class Sub extends m.IPv4 {}
+      Sub.parser = () => [9, 9, 9, 9]
+      Sub.parse = m.IPv4.parse
+      const parsed = m.IPv4.parseCIDR.call(Sub, 'x/8')
+      return [parsed[0] instanceof Sub, String(parsed), m.IPv4.isIPv4.call(Sub, 'x'), m.IPv4.isValid.call(Sub, 'x')]
+    })
+    same((m) => m.process.call({ parse: () => m.IPv6.parse('::ffff:1.2.3.4') }, 'x'))
+  })
+})
+
 describe('subnetMatch with arrays from another realm', () => {
   // 1.9.1 tells a pair from a list with `instanceof Array`, which an array
   // made in another realm (node:vm) fails

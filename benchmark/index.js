@@ -19,7 +19,7 @@ const cases = {
   'parse, IPv4-mapped to IPv4': (m) => m.process('::ffff:10.0.0.1').toString(),
   'match, IPv4 /8': (m) => m.IPv4.parse('10.1.2.3').match(...subnet(m)),
   'parseCIDR, IPv6': (m) => m.parseCIDR('2001:db8::/32').toString(),
-  'toRFC5952String': (m) => m.IPv6.parse('2001:db8:0:0:1:0:0:1').toRFC5952String()
+  toRFC5952String: (m) => m.IPv6.parse('2001:db8:0:0:1:0:0:1').toRFC5952String()
 }
 
 async function main() {
