@@ -608,15 +608,10 @@ describe('strict mode', () => {
     delete globalThis.octets
   })
 
-  it('has no own arguments and caller on IPv4 and IPv6, where 1.9.1 has them', () => {
+  // 1.9.1's IPv4 and IPv6 have them on Node.js 22 and 24 (sloppy-mode
+  // functions), not on 26
+  it('has no own arguments and caller on IPv4 and IPv6', () => {
     for (const name of ['IPv4', 'IPv6']) {
-      assert.deepStrictEqual(Object.getOwnPropertyNames(reference[name]).slice(0, 5), [
-        'length',
-        'name',
-        'arguments',
-        'caller',
-        'prototype'
-      ])
       assert.ok(!Object.hasOwn(fork[name], 'arguments'))
       assert.ok(!Object.hasOwn(fork[name], 'caller'))
     }

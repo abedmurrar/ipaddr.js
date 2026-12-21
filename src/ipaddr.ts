@@ -24,7 +24,8 @@
 // method called on its own (`const { parse } = ipaddr.IPv4`) throws a
 // TypeError in both, with another message; `IPv4([...])` called on its own
 // without `new` throws a TypeError where 1.9.1 sets `globalThis.octets` and
-// returns undefined; and IPv4 and IPv6 have no own `arguments` and `caller`.
+// returns undefined; and IPv4 and IPv6 have no own `arguments` and `caller` (1.9.1's
+// have them on Node.js 22 and 24).
 
 'use strict'
 

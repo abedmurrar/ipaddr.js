@@ -28,7 +28,7 @@ differs only in how it is built:
     (`const { parse } = ipaddr.IPv4`) throws a TypeError with another
     message, `IPv4([...])` called on its own without `new` throws a
     TypeError (1.9.1 sets `globalThis.octets`), and `IPv4` and `IPv6` have
-    no own `arguments` and `caller`
+    no own `arguments` and `caller` (1.9.1's have them on Node.js 22 and 24)
   * Node.js 22 or newer, no dependencies, and no browser build
     (`ipaddr.min.js`, bower)
   * tests on `node:test` (1.9.1's own, compiled once from CoffeeScript),
