@@ -11,13 +11,38 @@ and convert between IPv4 and IPv4-mapped IPv6 addresses.
 
 [nodejs]: http://nodejs.org
 
+## This fork
+
+This is [abedmurrar/ipaddr.js](https://github.com/abedmurrar/ipaddr.js), a
+fork of [whitequark/ipaddr.js](https://github.com/whitequark/ipaddr.js) used
+by [abedmurrar/express](https://github.com/abedmurrar/express) (through its
+`proxy-addr`). The `1.x` branch gives exactly the result ipaddr.js 1.9.1
+gives, for every input, throws the same errors, and reads its arguments in
+the same order (a property test checks it against the npm package). It
+differs only in how it is built:
+
+  * strict TypeScript in `src/ipaddr.ts`, compiled to CommonJS
+    `lib/ipaddr.js`, with a hand-written `lib/ipaddr.js.d.ts` (see its
+    header for how it differs from 1.9.1's)
+  * strict mode, where 1.9.1 is sloppy: a static method called on its own
+    (`const { parse } = ipaddr.IPv4`) throws a TypeError with another
+    message, `IPv4([...])` called on its own without `new` throws a
+    TypeError (1.9.1 sets `globalThis.octets`), and `IPv4` and `IPv6` have
+    no own `arguments` and `caller`
+  * Node.js 22 or newer, no dependencies, and no browser build
+    (`ipaddr.min.js`, bower)
+  * tests on `node:test` (1.9.1's own, compiled once from CoffeeScript),
+    with 100% coverage, and a benchmark against 1.9.1
+
+`master` mirrors upstream; 2.x is upstream's next major line.
+
+It is not published to npm: abedmurrar/express vendors it.
+
 ## Installation
 
 `npm install ipaddr.js`
 
-or
-
-`bower install ipaddr.js`
+(That installs upstream's package. This fork isn't on npm; see "This fork".)
 
 ## API
 

@@ -1,35 +1,31 @@
 {
   "name": "ipaddr.js",
   "description": "A library for manipulating IPv4 and IPv6 addresses in JavaScript.",
-  "version": "1.9.1",
+  "version": "1.9.2-fork.0",
   "author": "whitequark <whitequark@whitequark.org>",
-  "directories": {
-    "lib": "./lib"
-  },
-  "dependencies": {},
-  "devDependencies": {
-    "coffee-script": "~1.12.6",
-    "nodeunit": "^0.11.3",
-    "uglify-js": "~3.0.19"
-  },
-  "scripts": {
-    "test": "cake build test"
-  },
-  "files": [
-    "lib/",
-    "LICENSE",
-    "ipaddr.min.js"
-  ],
-  "keywords": [
-    "ip",
-    "ipv4",
-    "ipv6"
-  ],
-  "repository": "git://github.com/whitequark/ipaddr.js",
-  "main": "./lib/ipaddr.js",
-  "engines": {
-    "node": ">= 0.10"
-  },
+  "keywords": ["ip", "ipv4", "ipv6"],
+  "repository": "abedmurrar/ipaddr.js",
   "license": "MIT",
-  "types": "./lib/ipaddr.js.d.ts"
+  "main": "./lib/ipaddr.js",
+  "types": "./lib/ipaddr.js.d.ts",
+  "files": ["lib/", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "bench": "npm run build && node benchmark/index.js",
+    "lint": "biome ci .",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p test/tsconfig.json",
+    "test": "npm run build && node --test test/test.js test/property.js",
+    "test-ci": "npm run build && node --test --experimental-test-coverage --test-coverage-include=lib/ipaddr.js --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 test/test.js test/property.js"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.7",
+    "@types/node": "^22.20.5",
+    "fast-check": "^4.10.2",
+    "ipaddr.js-1.9.1": "npm:ipaddr.js@1.9.1",
+    "tinybench": "^5.1.0",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">= 22"
+  }
 }
