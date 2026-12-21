@@ -12,6 +12,8 @@
   shows, all on misuse or function internals
 - A hand-written `lib/ipaddr.js.d.ts`: 1.9.1's, without the four functions
   it declares but doesn't have, and with what it has but doesn't declare
+- `IPv6.parser`'s `if (addr.parts)`, which can't be false (it is there
+  for the read that throws on null, which is kept), is a plain read
 - Requires Node.js 22 or newer. No browser build (`ipaddr.min.js`) or bower
   file
 - Tests: 1.9.1's nodeunit suite, compiled once from CoffeeScript and run on
