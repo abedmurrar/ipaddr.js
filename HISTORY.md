@@ -22,5 +22,12 @@
   types, and a tinybench benchmark against 1.9.1
 - Tooling: Biome, TypeScript 7; CoffeeScript, Cake, nodeunit, uglify-js and
   Travis are gone
+- Fix: the dotted part of a transitional IPv6 address is plain decimal, as
+  for `inet_pton(AF_INET6)`: `::ffff:0x7f.0.0.1` and `::ffff:0177.0.0.1`
+  are not valid, where 1.9.1 read them as `::ffff:127.0.0.1` and
+  `::ffff:177.0.0.1` (upstream's unreleased commit 97f20854 on its 2.x
+  line, by Parikshit Pawde, with its tests). An IPv4 address made from
+  string octets such as `'0x10'` then throws a TypeError from
+  `toIPv4MappedAddress()`
 
 1.9.1 and earlier: see https://github.com/whitequark/ipaddr.js/releases
