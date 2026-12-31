@@ -29,5 +29,7 @@
   line, by Parikshit Pawde, with its tests). An IPv4 address made from
   string octets such as `'0x10'` then throws a TypeError from
   `toIPv4MappedAddress()`
+- Fix: it loads once `Object.prototype` is frozen, as 1.9.1 does. The two
+  `toString` methods are defined, as assigning one throws then in strict mode
 
 1.9.1 and earlier: see https://github.com/whitequark/ipaddr.js/releases

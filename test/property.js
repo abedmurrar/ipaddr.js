@@ -747,4 +747,14 @@ describe('module', () => {
     )
     assert.deepStrictEqual(out.ours, out.theirs)
   })
+
+  it('loads once Object.prototype is frozen, as 1.9.1 does', () => {
+    const script = 'Object.freeze(Object.prototype); console.log(String(require(process.argv[1]).parse("::1").parts))'
+    for (const copy of [require.resolve('..'), require.resolve('ipaddr.js-1.9.1')]) {
+      assert.strictEqual(
+        execFileSync(process.execPath, ['-e', script, copy], { encoding: 'utf8' }),
+        '0,0,0,0,0,0,0,1\n'
+      )
+    }
+  })
 })
